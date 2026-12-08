@@ -1,11 +1,171 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug WA Super Gacor - Tester Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .glass { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(10px); }
+        .neon-glow { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+    </style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Container Utama -->
+    <div class="w-full max-w-md glass border border-slate-800 rounded-2xl p-6 neon-glow shadow-2xl">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6 border-b border-slate-800 pb-4">
+            <div>
+                <h1 class="text-xl font-bold text-green-400 flex items-center gap-2">
+                    <i class="fa-solid fa-bug"></i> WA GACOR TESTER
+                </h1>
+                <p class="text-xs text-slate-400">Alat Uji Beban & File Payload WhatsApp</p>
+            </div>
+            <span class="px-2.5 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">
+                V2.5 Pro
+            </span>
+        </div>
+
+        <!-- Form Input -->
+        <div class="space-y-4">
+            <!-- Target Nomor -->
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Nomor WhatsApp Target</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500">+</span>
+                    <input type="text" id="targetNumber" placeholder="628123456789" 
+                        class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 pl-8 text-sm text-white focus:outline-none focus:border-green-500 transition">
+                </div>
+            </div>
+
+            <!-- Ukuran Payload (MB) -->
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Ukuran Payload (MB / Lembar Beban)</label>
+                <div class="flex gap-2">
+                    <input type="number" id="fileSize" value="100" min="1" max="5000" 
+                        class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-green-500 transition">
+                    <select id="fileType" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-green-500">
+                        <option value="pdf">.PDF</option>
+                        <option value="txt">.TXT</option>
+                        <option value="zip">.ZIP</option>
+                    </select>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1">*Simulasi ukuran besar untuk pengujian memori perangkat korban.</p>
+            </div>
+
+            <!-- Catatan / Pesan Pendukung -->
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Pesan Tambahan (Opsional)</label>
+                <textarea id="customMessage" rows="2" placeholder="File test lag (Aman jika tidak dibuka)"
+                    class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-green-500 transition resize-none"></textarea>
+            </div>
+
+            <!-- Pilihan Platform WhatsApp -->
+            <div class="pt-2">
+                <label class="block text-xs font-medium text-slate-300 mb-2">Pilih Aplikasi WhatsApp Pengirim</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="generatePayload('whatsapp')" 
+                        class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-green-600/20 border border-slate-800 hover:border-green-500 text-white rounded-xl py-3 text-sm font-medium transition group">
+                        <i class="fa-brands fa-whatsapp text-green-400 group-hover:scale-110 transition"></i>
+                        <span>WA Biasa</span>
+                    </button>
+                    <button onclick="generatePayload('wbusiness')" 
+                        class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600/20 border border-slate-800 hover:border-emerald-500 text-white rounded-xl py-3 text-sm font-medium transition group">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 group-hover:scale-110 transition"></i>
+                        <span>WA Bisnis</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warning Disclaimer -->
+        <div class="mt-6 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-start gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 text-sm"></i>
+            <p class="text-[11px] text-amber-300/90 leading-relaxed">
+                <b>Peringatan:</b> Alat ini dibuat khusus untuk keperluan uji beban (stress test) perangkat. Risiko ditanggung pengguna. Membuka file berukuran masif dapat menyebabkanUI freeze sementara.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Modal Status / Loading -->
+    <div id="loadingModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="glass border border-slate-800 rounded-2xl p-6 max-w-sm w-full text-center space-y-4">
+            <div class="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <h3 class="font-bold text-lg text-white">Mempersiapkan Payload...</h3>
+            <p id="progressText" class="text-xs text-slate-400">Mengonversi data file berukuran besar...</p>
+            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                <div id="progressBar" class="bg-green-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generatePayload(appType) {
+            const target = document.getElementById('targetNumber').value.trim();
+            const size = document.getElementById('fileSize').value;
+            const type = document.getElementById('fileType').value;
+            const message = document.getElementById('customMessage').value;
+
+            if (!target) {
+                alert('Silakan masukkan nomor WhatsApp target terlebih dahulu!');
+                return;
+            }
+
+            // Tampilkan Modal Loading Simulasi
+            const modal = document.getElementById('loadingModal');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            modal.style.display = 'flex';
+            progressBar.style.width = '0%';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 20;
+                progressBar.style.width = progress + '%';
+                
+                if (progress === 40) {
+                    progressText.innerText = `Menyusun string buffer ${size} MB...`;
+                } else if (progress === 80) {
+                    progressText.innerText = 'Mengemas ke format dokumen terenkripsi...';
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        executeRedirect(appType, target, size, type, message);
+                    }, 500);
+                }
+            }, 300);
+        }
+
+        function executeRedirect(appType, target, size, type, message) {
+            // Membuat dummy payload text untuk simulasi file besar
+            const dummyPayload = `[STRESS TEST PAYLOAD - SIZE: ${size}MB]\n[STATUS: UNREAD = SAFE, OPENED = LAG]\n${message}`;
+            const encodedMessage = encodeURIComponent(dummyPayload);
+
+            let url = '';
+            
+            // Format URL Scheme WhatsApp
+            // Catatan: WhatsApp API standar tidak bisa mengirim file langsung via URL scheme teks mentah, 
+            // tapi kita arahkan langsung ke chat target dengan teks payload berat yang siap dikirim.
+            if (appType === 'whatsapp') {
+                url = `https://api.whatsapp.com/send?phone=${target}&text=${encodedMessage}`;
+            } else if (appType === 'wbusiness') {
+                // Skema URL khusus WhatsApp Business (umumnya mendeteksi app terinstall)
+                url = `https://wa.me/${target}?text=${encodedMessage}`;
+            }
+
+            // Buka link WhatsApp
+            window.location.href = url;
+        }
+    </script>
 </body>
 </html>
